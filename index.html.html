@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>AGROMILAGRO - Cadastro de Lotes Incrustados</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f3f5f2;
+}
+
+header{
+    background:#1f5e2e;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:95%;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+input,select{
+    padding:10px;
+    width:250px;
+    margin:5px;
+}
+
+button{
+    padding:10px 20px;
+    background:#1f5e2e;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2d7d40;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th{
+    background:#1f5e2e;
+    color:white;
+}
+
+td,th{
+    border:1px solid #ccc;
+    padding:8px;
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🌱 AGROMILAGRO</h1>
+
+<h2>Cadastro de Lotes de Sementes Incrustadas</h2>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h3>Novo Cadastro</h3>
+
+<input id="lote" placeholder="Número do Lote">
+
+<input id="cultivar" placeholder="Cultivar">
+
+<input id="data" type="date">
+
+<br>
+
+<select id="embalagem">
+
+<option value="">Tipo de Embalagem</option>
+
+<option>Big Bag (1000 Kg)</option>
+
+<option>Saco 20 Kg</option>
+
+<option>Saco 10 Kg</option>
+
+<option>Saco 5 Kg</option>
+
+</select>
+
+<input id="quantidadeTon" type="number" step="0.001" placeholder="Quantidade (Ton)">
+
+<input id="quantidadeEmbalagens" type="number" placeholder="Qtd. Embalagens">
+
+<br>
+
+<input id="responsavel" placeholder="Responsável">
+
+<br><br>
+
+<button onclick="salvar()">
+
+💾 Salvar Cadastro
+
+</button>
+
+</div>
+
+<div class="card">
+
+<h3>Histórico de Lotes</h3>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Lote</th>
+
+<th>Cultivar</th>
+
+<th>Data</th>
+
+<th>Embalagem</th>
+
+<th>Toneladas</th>
+
+<th>Qtd. Emb.</th>
+
+<th>Responsável</th>
+
+<th>Ação</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tabela">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let lotes = JSON.parse(localStorage.getItem("lotesIncrustados")) || [];
+
+function salvar(){
+
+let cadastro={
+
+lote:lote.value,
+
+cultivar:cultivar.value,
+
+data:data.value,
+
+embalagem:embalagem.value,
+
+ton:quantidadeTon.value,
+
+qtdEmb:quantidadeEmbalagens.value,
+
+responsavel:responsavel.value
+
+};
+
+if(cadastro.lote=="" || cadastro.embalagem==""){
+
+alert("Preencha o lote e a embalagem.");
+
+return;
+
+}
+
+lotes.push(cadastro);
+
+localStorage.setItem("lotesIncrustados",JSON.stringify(lotes));
+
+listar();
+
+limpar();
+
+}
+
+function listar(){
+
+tabela.innerHTML="";
+
+lotes.forEach((x,i)=>{
+
+tabela.innerHTML+=`
+
+<tr>
+
+<td>${x.lote}</td>
+
+<td>${x.cultivar}</td>
+
+<td>${x.data}</td>
+
+<td>${x.embalagem}</td>
+
+<td>${x.ton}</td>
+
+<td>${x.qtdEmb}</td>
+
+<td>${x.responsavel}</td>
+
+<td>
+
+<button onclick="excluir(${i})">
+
+Excluir
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+function excluir(i){
+
+if(confirm("Excluir lote?")){
+
+lotes.splice(i,1);
+
+localStorage.setItem("lotesIncrustados",JSON.stringify(lotes));
+
+listar();
+
+}
+
+}
+
+function limpar(){
+
+lote.value="";
+
+cultivar.value="";
+
+data.value="";
+
+embalagem.value="";
+
+quantidadeTon.value="";
+
+quantidadeEmbalagens.value="";
+
+responsavel.value="";
+
+}
+
+listar();
+
+</script>
+
+</body>
+</html>
